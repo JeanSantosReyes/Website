@@ -1,0 +1,22 @@
+.content-card__body {
+    padding: 1rem;
+}
+
+.content-card__title {
+    margin: 0 0 1rem;
+    font-size: 1.5rem;
+    font-weight: 700;
+}
+
+.content-card__subtitle {
+    margin-bottom: 1rem;
+    color: var(--bs-secondary-color);
+}
+
+.content-card__content {
+    line-height: 1.5;
+}
+
+.content-card__content > :last-child {
+    margin-bottom: 0;
+}

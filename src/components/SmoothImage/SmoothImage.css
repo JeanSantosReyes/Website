@@ -1,0 +1,57 @@
+.smooth-image {
+    position: relative;
+    display: block;
+    overflow: hidden;
+    width: 100%;
+    background: #e9ebf2;
+}
+
+.smooth-image::after {
+    position: absolute;
+    z-index: 1;
+    inset: 0;
+    content: '';
+    background: linear-gradient(110deg, #e9ebf2 8%, #f7f8fc 18%, #e9ebf2 33%);
+    background-size: 200% 100%;
+    animation: smooth-image-placeholder 1.2s linear infinite;
+    transition: opacity .3s ease;
+    pointer-events: none;
+}
+
+.smooth-image__image {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    object-fit: cover;
+    transform: scale(1.015);
+    transition: opacity .45s ease, transform .65s ease;
+}
+
+.smooth-image--loaded::after,
+.smooth-image--error::after {
+    opacity: 0;
+    animation: none;
+}
+
+.smooth-image--loaded .smooth-image__image,
+.smooth-image--error .smooth-image__image {
+    opacity: 1;
+    transform: scale(1);
+}
+
+@keyframes smooth-image-placeholder {
+    to {
+        background-position-x: -200%;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .smooth-image::after,
+    .smooth-image__image {
+        animation: none;
+        transition: none;
+    }
+}
